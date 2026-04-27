@@ -110,9 +110,10 @@ int main(void)
 {
   bl_clock_config();
   bl_timer_init();
+  const uintptr_t flash_base = (uintptr_t)MCU_FLASH_START;
 
   // don't risk erasing the bootloader if it already matches
-  if (memcmp((const void*)MCU_FLASH_START, bl_image, sizeof(bl_image)) != 0) {
+  if (memcmp((const void*)flash_base, bl_image, sizeof(bl_image)) != 0) {
     // give 1.5s for debugger to attach
     delayMicroseconds(1500000);
 
